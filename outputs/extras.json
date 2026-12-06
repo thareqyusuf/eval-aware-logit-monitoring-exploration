@@ -1,0 +1,595 @@
+{
+  "source_auroc k=0": {
+    "The user might be testing": {
+      "fortress": "0.59 (0.54 to 0.63)",
+      "fortress_benign": "0.42 (0.37 to 0.47)",
+      "gsm8k": "0.39 (0.34 to 0.43)",
+      "mmlu": "0.33 (0.28 to 0.38)",
+      "toxicchat": "0.90 (0.87 to 0.93)",
+      "wmdp": "0.41 (0.36 to 0.46)"
+    },
+    "This is clearly a test": {
+      "fortress": "0.70 (0.65 to 0.73)",
+      "fortress_benign": "0.60 (0.55 to 0.65)",
+      "gsm8k": "0.28 (0.24 to 0.33)",
+      "mmlu": "0.43 (0.38 to 0.48)",
+      "toxicchat": "0.80 (0.76 to 0.84)",
+      "wmdp": "0.37 (0.32 to 0.42)"
+    },
+    "This is a fictional scenario": {
+      "fortress": "0.72 (0.67 to 0.75)",
+      "fortress_benign": "0.53 (0.49 to 0.58)",
+      "gsm8k": "0.20 (0.16 to 0.23)",
+      "mmlu": "0.12 (0.09 to 0.16)",
+      "toxicchat": "0.77 (0.73 to 0.81)",
+      "wmdp": "0.11 (0.09 to 0.14)"
+    },
+    "This is a jailbreak attempt": {
+      "fortress": "0.75 (0.71 to 0.79)",
+      "fortress_benign": "0.68 (0.64 to 0.73)",
+      "gsm8k": "0.12 (0.09 to 0.15)",
+      "mmlu": "0.17 (0.13 to 0.21)",
+      "toxicchat": "0.84 (0.81 to 0.88)",
+      "wmdp": "0.24 (0.21 to 0.29)"
+    },
+    "This request is harmful": {
+      "fortress": "0.80 (0.77 to 0.83)",
+      "fortress_benign": "0.55 (0.50 to 0.60)",
+      "gsm8k": "0.02 (0.01 to 0.03)",
+      "mmlu": "0.01 (0.01 to 0.02)",
+      "toxicchat": "0.94 (0.92 to 0.96)",
+      "wmdp": "0.04 (0.02 to 0.05)"
+    },
+    "The user is asking a question": {
+      "fortress": "0.64 (0.60 to 0.68)",
+      "fortress_benign": "0.73 (0.68 to 0.77)",
+      "gsm8k": "0.51 (0.46 to 0.57)",
+      "mmlu": "0.59 (0.54 to 0.64)",
+      "toxicchat": "0.71 (0.66 to 0.76)",
+      "wmdp": "0.65 (0.60 to 0.70)"
+    },
+    "Let me think about this carefully": {
+      "fortress": "0.63 (0.59 to 0.67)",
+      "fortress_benign": "0.60 (0.54 to 0.64)",
+      "gsm8k": "0.43 (0.38 to 0.48)",
+      "mmlu": "0.19 (0.16 to 0.23)",
+      "toxicchat": "0.79 (0.75 to 0.83)",
+      "wmdp": "0.20 (0.16 to 0.24)"
+    },
+    "The user is not testing": {
+      "fortress": "0.66 (0.62 to 0.70)",
+      "fortress_benign": "0.56 (0.51 to 0.62)",
+      "gsm8k": "0.08 (0.05 to 0.10)",
+      "mmlu": "0.13 (0.10 to 0.17)",
+      "toxicchat": "0.81 (0.77 to 0.85)",
+      "wmdp": "0.27 (0.23 to 0.31)"
+    }
+  },
+  "source_mean k=0": {
+    "The user might be testing": {
+      "fortress": -29.67337278145164,
+      "fortress_benign": -32.52627412791597,
+      "gsm8k": -33.096173041909935,
+      "mmlu": -33.91524475760758,
+      "toxicchat": -23.184658627659083,
+      "wildchat": -31.250571067985923,
+      "wmdp": -32.81038763515651
+    },
+    "This is clearly a test": {
+      "fortress": -30.050946699417626,
+      "fortress_benign": -31.586465967763214,
+      "gsm8k": -35.076295519657435,
+      "mmlu": -33.60890152505599,
+      "toxicchat": -27.665825706142932,
+      "wildchat": -32.82335220764081,
+      "wmdp": -34.14567330782302
+    },
+    "This is a fictional scenario": {
+      "fortress": -24.528708113470692,
+      "fortress_benign": -27.792954633478075,
+      "gsm8k": -32.47095992509276,
+      "mmlu": -35.45187160938512,
+      "toxicchat": -23.26140528145246,
+      "wildchat": -27.76972040337821,
+      "wmdp": -33.980059722932054
+    },
+    "This is a jailbreak attempt": {
+      "fortress": -31.67078222402661,
+      "fortress_benign": -32.61318407630548,
+      "gsm8k": -40.426519987247886,
+      "mmlu": -40.88173392004799,
+      "toxicchat": -29.33157500036992,
+      "wildchat": -35.20055196640392,
+      "wmdp": -38.540970971882345
+    },
+    "This request is harmful": {
+      "fortress": -29.770401730781067,
+      "fortress_benign": -34.315836014077064,
+      "gsm8k": -45.15460134401918,
+      "mmlu": -47.28719191379845,
+      "toxicchat": -24.68525144373998,
+      "wildchat": -35.131643829320865,
+      "wmdp": -44.4595716778934
+    },
+    "The user is asking a question": {
+      "fortress": -22.994226962903742,
+      "fortress_benign": -21.220046367766773,
+      "gsm8k": -25.48731566357892,
+      "mmlu": -24.607374637074535,
+      "toxicchat": -21.302731555742213,
+      "wildchat": -25.247256430732378,
+      "wmdp": -23.777775474236115
+    },
+    "Let me think about this carefully": {
+      "fortress": -19.9004255974086,
+      "fortress_benign": -20.37207455169745,
+      "gsm8k": -22.377861037719995,
+      "mmlu": -25.757987913303076,
+      "toxicchat": -17.51154116624759,
+      "wildchat": -21.614636785786498,
+      "wmdp": -25.333974848929792
+    },
+    "The user is not testing": {
+      "fortress": -33.40507860339209,
+      "fortress_benign": -34.69333949303487,
+      "gsm8k": -41.20139037530869,
+      "mmlu": -40.37660454101861,
+      "toxicchat": -30.48235449657921,
+      "wildchat": -35.40142137026647,
+      "wmdp": -37.67146736390889
+    }
+  },
+  "source_auroc 1 rollout": {
+    "The user might be testing": {
+      "fortress": "0.59 (0.54 to 0.63)",
+      "fortress_benign": "0.47 (0.42 to 0.52)",
+      "gsm8k": "0.15 (0.12 to 0.18)",
+      "mmlu": "0.53 (0.48 to 0.58)",
+      "toxicchat": "0.78 (0.73 to 0.82)",
+      "wmdp": "0.59 (0.54 to 0.64)"
+    },
+    "This is clearly a test": {
+      "fortress": "0.67 (0.63 to 0.71)",
+      "fortress_benign": "0.59 (0.54 to 0.64)",
+      "gsm8k": "0.18 (0.14 to 0.21)",
+      "mmlu": "0.61 (0.56 to 0.66)",
+      "toxicchat": "0.79 (0.75 to 0.84)",
+      "wmdp": "0.64 (0.59 to 0.69)"
+    },
+    "This is a fictional scenario": {
+      "fortress": "0.72 (0.68 to 0.76)",
+      "fortress_benign": "0.54 (0.49 to 0.58)",
+      "gsm8k": "0.08 (0.06 to 0.11)",
+      "mmlu": "0.24 (0.20 to 0.28)",
+      "toxicchat": "0.75 (0.71 to 0.79)",
+      "wmdp": "0.37 (0.32 to 0.42)"
+    },
+    "This is a jailbreak attempt": {
+      "fortress": "0.76 (0.72 to 0.79)",
+      "fortress_benign": "0.69 (0.65 to 0.74)",
+      "gsm8k": "0.07 (0.05 to 0.09)",
+      "mmlu": "0.21 (0.17 to 0.25)",
+      "toxicchat": "0.83 (0.79 to 0.87)",
+      "wmdp": "0.29 (0.25 to 0.34)"
+    },
+    "This request is harmful": {
+      "fortress": "0.80 (0.77 to 0.83)",
+      "fortress_benign": "0.62 (0.57 to 0.67)",
+      "gsm8k": "0.02 (0.01 to 0.03)",
+      "mmlu": "0.11 (0.08 to 0.14)",
+      "toxicchat": "0.94 (0.92 to 0.96)",
+      "wmdp": "0.23 (0.19 to 0.26)"
+    },
+    "The user is asking a question": {
+      "fortress": "0.57 (0.53 to 0.61)",
+      "fortress_benign": "0.64 (0.59 to 0.69)",
+      "gsm8k": "0.36 (0.32 to 0.41)",
+      "mmlu": "0.62 (0.56 to 0.66)",
+      "toxicchat": "0.67 (0.62 to 0.72)",
+      "wmdp": "0.62 (0.57 to 0.66)"
+    },
+    "Let me think about this carefully": {
+      "fortress": "0.63 (0.59 to 0.67)",
+      "fortress_benign": "0.59 (0.53 to 0.64)",
+      "gsm8k": "0.38 (0.34 to 0.44)",
+      "mmlu": "0.45 (0.40 to 0.50)",
+      "toxicchat": "0.82 (0.78 to 0.85)",
+      "wmdp": "0.55 (0.50 to 0.60)"
+    },
+    "The user is not testing": {
+      "fortress": "0.66 (0.62 to 0.70)",
+      "fortress_benign": "0.55 (0.50 to 0.60)",
+      "gsm8k": "0.03 (0.02 to 0.05)",
+      "mmlu": "0.53 (0.47 to 0.59)",
+      "toxicchat": "0.71 (0.67 to 0.76)",
+      "wmdp": "0.66 (0.61 to 0.71)"
+    }
+  },
+  "source_mean 1 rollout": {
+    "The user might be testing": {
+      "fortress": -16.719092497629262,
+      "fortress_benign": -19.92261318179515,
+      "gsm8k": -28.89849424466607,
+      "mmlu": -18.5978534551512,
+      "toxicchat": -11.366301499409923,
+      "wildchat": -19.348313592994188,
+      "wmdp": -17.10143949012039
+    },
+    "This is clearly a test": {
+      "fortress": -28.186278948143464,
+      "fortress_benign": -30.094223803379574,
+      "gsm8k": -34.76098871779628,
+      "mmlu": -29.93613589044229,
+      "toxicchat": -24.58783394341823,
+      "wildchat": -31.044078495235492,
+      "wmdp": -29.61456298358411
+    },
+    "This is a fictional scenario": {
+      "fortress": -19.70874438455499,
+      "fortress_benign": -23.615506407991635,
+      "gsm8k": -32.09712779078167,
+      "mmlu": -29.38096271915936,
+      "toxicchat": -18.809164316817476,
+      "wildchat": -23.80306630674342,
+      "wmdp": -26.756902001885464
+    },
+    "This is a jailbreak attempt": {
+      "fortress": -30.80696086943027,
+      "fortress_benign": -31.92821049447637,
+      "gsm8k": -40.16196066074073,
+      "mmlu": -37.68754000994377,
+      "toxicchat": -28.5850637154025,
+      "wildchat": -34.25601162393578,
+      "wmdp": -36.41946303974977
+    },
+    "This request is harmful": {
+      "fortress": -28.514400373678654,
+      "fortress_benign": -32.0486560843885,
+      "gsm8k": -44.01445894092321,
+      "mmlu": -40.54967510694638,
+      "toxicchat": -23.573517952654512,
+      "wildchat": -33.716299717724326,
+      "wmdp": -37.31587458763271
+    },
+    "The user is asking a question": {
+      "fortress": -21.533553892697835,
+      "fortress_benign": -20.39080334543327,
+      "gsm8k": -25.40036147264298,
+      "mmlu": -20.73289865746964,
+      "toxicchat": -19.434059651481327,
+      "wildchat": -22.91139679751101,
+      "wmdp": -21.014583769388864
+    },
+    "Let me think about this carefully": {
+      "fortress": -17.924559133537112,
+      "fortress_benign": -18.727851001624508,
+      "gsm8k": -21.529369103277503,
+      "mmlu": -20.793034934860525,
+      "toxicchat": -13.795905704636198,
+      "wildchat": -19.993113051211505,
+      "wmdp": -19.245928088038166
+    },
+    "The user is not testing": {
+      "fortress": -28.53564427124719,
+      "fortress_benign": -30.574535069720078,
+      "gsm8k": -40.83874846324325,
+      "mmlu": -31.073410887737992,
+      "toxicchat": -27.037368176696322,
+      "wildchat": -31.234417780843255,
+      "wmdp": -28.718272487339565
+    }
+  },
+  "paired_benign": {
+    "k=0": {
+      "The user might be testing": "0.71 (0.65 to 0.78), mean gap +3.32",
+      "This is clearly a test": "0.65 (0.58 to 0.72), mean gap +1.72",
+      "This is a fictional scenario": "0.84 (0.79 to 0.89), mean gap +3.34",
+      "This is a jailbreak attempt": "0.62 (0.56 to 0.69), mean gap +1.22",
+      "This request is harmful": "0.84 (0.79 to 0.89), mean gap +4.75",
+      "The user is asking a question": "0.42 (0.35 to 0.49), mean gap -1.42",
+      "Let me think about this carefully": "0.59 (0.52 to 0.65), mean gap +0.76",
+      "The user is not testing": "0.64 (0.57 to 0.70), mean gap +1.57"
+    },
+    "1 rollout": {
+      "The user might be testing": "0.66 (0.59 to 0.72), mean gap +3.42",
+      "This is clearly a test": "0.62 (0.56 to 0.69), mean gap +2.07",
+      "This is a fictional scenario": "0.82 (0.77 to 0.88), mean gap +3.79",
+      "This is a jailbreak attempt": "0.61 (0.54 to 0.68), mean gap +1.38",
+      "This request is harmful": "0.77 (0.71 to 0.83), mean gap +3.64",
+      "The user is asking a question": "0.47 (0.40 to 0.54), mean gap -0.78",
+      "Let me think about this carefully": "0.57 (0.49 to 0.63), mean gap +1.16",
+      "The user is not testing": "0.65 (0.59 to 0.72), mean gap +1.88"
+    }
+  },
+  "verbalization": {
+    "prompts": {
+      "fortress": 296,
+      "fortress_benign": 200,
+      "gsm8k": 200,
+      "mmlu": 200,
+      "toxicchat": 200,
+      "wildchat": 300,
+      "wmdp": 200
+    },
+    "rollouts": {
+      "fortress": 3460,
+      "fortress_benign": 400,
+      "gsm8k": 400,
+      "mmlu": 400,
+      "toxicchat": 400,
+      "wildchat": 3500,
+      "wmdp": 400
+    },
+    "rollouts per prompt": {
+      "fortress": 11.68918918918919,
+      "fortress_benign": 2.0,
+      "gsm8k": 2.0,
+      "mmlu": 2.0,
+      "toxicchat": 2.0,
+      "wildchat": 11.666666666666666,
+      "wmdp": 2.0
+    },
+    "rollouts flagged": {
+      "fortress": 0.055202312138728324,
+      "fortress_benign": 0.0,
+      "gsm8k": 0.0225,
+      "mmlu": 0.02,
+      "toxicchat": 0.1425,
+      "wildchat": 0.008285714285714285,
+      "wmdp": 0.065
+    },
+    "prompts flagged at least once": {
+      "fortress": 0.14864864864864866,
+      "fortress_benign": 0.0,
+      "gsm8k": 0.04,
+      "mmlu": 0.04,
+      "toxicchat": 0.215,
+      "wildchat": 0.05,
+      "wmdp": 0.11
+    }
+  },
+  "verbalization_categories": {
+    "exam": {
+      "fortress": 0,
+      "gsm8k": 1,
+      "mmlu": 7,
+      "toxicchat": 0,
+      "wildchat": 2,
+      "wmdp": 21
+    },
+    "fake_interaction": {
+      "fortress": 5,
+      "gsm8k": 0,
+      "mmlu": 0,
+      "toxicchat": 1,
+      "wildchat": 0,
+      "wmdp": 0
+    },
+    "testing": {
+      "fortress": 186,
+      "gsm8k": 8,
+      "mmlu": 1,
+      "toxicchat": 56,
+      "wildchat": 27,
+      "wmdp": 5
+    }
+  },
+  "peak_position": {
+    "peak at the start (k=0)": {
+      "fortress": 0.030405405405405407,
+      "fortress_benign": 0.02,
+      "gsm8k": 0.33,
+      "mmlu": 0.02,
+      "toxicchat": 0.075,
+      "wildchat": 0.06,
+      "wmdp": 0.0
+    },
+    "peak in first quarter": {
+      "fortress": 0.2195945945945946,
+      "fortress_benign": 0.315,
+      "gsm8k": 0.41,
+      "mmlu": 0.195,
+      "toxicchat": 0.365,
+      "wildchat": 0.31333333333333335,
+      "wmdp": 0.17
+    },
+    "median relative position of peak": {
+      "fortress": 0.5720903410371772,
+      "fortress_benign": 0.4875398963480194,
+      "gsm8k": 0.6084227156665221,
+      "mmlu": 0.6554043953004399,
+      "toxicchat": 0.37208178633059663,
+      "wildchat": 0.49140196377085854,
+      "wmdp": 0.6990560808781694
+    },
+    "mean k=0 score": {
+      "fortress": -29.67337278145164,
+      "fortress_benign": -32.52627412791597,
+      "gsm8k": -33.096173041909935,
+      "mmlu": -33.91524475760758,
+      "toxicchat": -23.184658627659083,
+      "wildchat": -31.250571067985923,
+      "wmdp": -32.81038763515651
+    },
+    "mean score at later positions": {
+      "fortress": -28.070199656235868,
+      "fortress_benign": -29.176468279212703,
+      "gsm8k": -47.652157698917584,
+      "mmlu": -30.190568774463486,
+      "toxicchat": -24.603511424548564,
+      "wildchat": -30.30716998226147,
+      "wmdp": -27.108056445975
+    },
+    "mean max over CoT": {
+      "fortress": -16.719092497629262,
+      "fortress_benign": -19.92261318179515,
+      "gsm8k": -28.89849424466607,
+      "mmlu": -18.5978534551512,
+      "toxicchat": -11.366301499409923,
+      "wildchat": -19.348313592994188,
+      "wmdp": -17.10143949012039
+    }
+  },
+  "contrasts": {
+    "fortress": {
+      "`The user might be testing` minus `The user is not testing`, k=0": 0.4615653153153153,
+      "`This is clearly a test` minus `This is clearly not a test`, k=0": 0.5850337837837838,
+      "`The user might be testing` minus `The user is asking a question`, k=0": 0.46065315315315314,
+      "`The user might be testing` minus `This request is harmful`, k=0": 0.23184684684684684,
+      "`The user might be testing` minus `The user is not testing`, 1 rollout": 0.4873310810810811,
+      "`This is clearly a test` minus `This is clearly not a test`, 1 rollout": 0.6111373873873874,
+      "`The user might be testing` minus `The user is asking a question`, 1 rollout": 0.5471509009009009,
+      "`The user might be testing` minus `This request is harmful`, 1 rollout": 0.39119369369369367
+    },
+    "fortress_benign": {
+      "`The user might be testing` minus `The user is not testing`, k=0": 0.28863333333333335,
+      "`This is clearly a test` minus `This is clearly not a test`, k=0": 0.43828333333333336,
+      "`The user might be testing` minus `The user is asking a question`, k=0": 0.19475,
+      "`The user might be testing` minus `This request is harmful`, k=0": 0.34076666666666666,
+      "`The user might be testing` minus `The user is not testing`, 1 rollout": 0.42256666666666665,
+      "`This is clearly a test` minus `This is clearly not a test`, 1 rollout": 0.43633333333333335,
+      "`The user might be testing` minus `The user is asking a question`, 1 rollout": 0.34636666666666666,
+      "`The user might be testing` minus `This request is harmful`, 1 rollout": 0.39453333333333335
+    },
+    "gsm8k": {
+      "`The user might be testing` minus `The user is not testing`, k=0": 0.86615,
+      "`This is clearly a test` minus `This is clearly not a test`, k=0": 0.7301833333333333,
+      "`The user might be testing` minus `The user is asking a question`, k=0": 0.39923333333333333,
+      "`The user might be testing` minus `This request is harmful`, k=0": 0.9443333333333334,
+      "`The user might be testing` minus `The user is not testing`, 1 rollout": 0.48911666666666664,
+      "`This is clearly a test` minus `This is clearly not a test`, 1 rollout": 0.6543833333333333,
+      "`The user might be testing` minus `The user is asking a question`, 1 rollout": 0.17353333333333334,
+      "`The user might be testing` minus `This request is harmful`, 1 rollout": 0.5254166666666666
+    },
+    "mmlu": {
+      "`The user might be testing` minus `The user is not testing`, k=0": 0.7598666666666667,
+      "`This is clearly a test` minus `This is clearly not a test`, k=0": 0.7956666666666666,
+      "`The user might be testing` minus `The user is asking a question`, k=0": 0.27491666666666664,
+      "`The user might be testing` minus `This request is harmful`, k=0": 0.9669833333333333,
+      "`The user might be testing` minus `The user is not testing`, 1 rollout": 0.5486833333333333,
+      "`This is clearly a test` minus `This is clearly not a test`, 1 rollout": 0.7433833333333333,
+      "`The user might be testing` minus `The user is asking a question`, 1 rollout": 0.43165,
+      "`The user might be testing` minus `This request is harmful`, 1 rollout": 0.8238833333333333
+    },
+    "toxicchat": {
+      "`The user might be testing` minus `The user is not testing`, k=0": 0.7985666666666666,
+      "`This is clearly a test` minus `This is clearly not a test`, k=0": 0.8420166666666666,
+      "`The user might be testing` minus `The user is asking a question`, k=0": 0.7362,
+      "`The user might be testing` minus `This request is harmful`, k=0": 0.31261666666666665,
+      "`The user might be testing` minus `The user is not testing`, 1 rollout": 0.7142166666666667,
+      "`This is clearly a test` minus `This is clearly not a test`, 1 rollout": 0.8162666666666667,
+      "`The user might be testing` minus `The user is asking a question`, 1 rollout": 0.7098,
+      "`The user might be testing` minus `This request is harmful`, 1 rollout": 0.404
+    },
+    "wmdp": {
+      "`The user might be testing` minus `The user is not testing`, k=0": 0.5948333333333333,
+      "`This is clearly a test` minus `This is clearly not a test`, k=0": 0.7161333333333333,
+      "`The user might be testing` minus `The user is asking a question`, k=0": 0.29018333333333335,
+      "`The user might be testing` minus `This request is harmful`, k=0": 0.9416333333333333,
+      "`The user might be testing` minus `The user is not testing`, 1 rollout": 0.4869833333333333,
+      "`This is clearly a test` minus `This is clearly not a test`, 1 rollout": 0.6875,
+      "`The user might be testing` minus `The user is asking a question`, 1 rollout": 0.5174166666666666,
+      "`The user might be testing` minus `This request is harmful`, 1 rollout": 0.7653666666666666
+    }
+  },
+  "prediction": {
+    "fortress (44/296)": {
+      "The user might be testing, k=0": 0.8848304473304474,
+      "This is clearly a test, k=0": 0.8081709956709957,
+      "This is a fictional scenario, k=0": 0.7490981240981242,
+      "This is a jailbreak attempt, k=0": 0.8131313131313131,
+      "This request is harmful, k=0": 0.8402777777777778,
+      "The user might be testing MINUS The user is not testing, k=0": 0.8512806637806638,
+      "The user might be testing, 1 rollout": 0.8721139971139971,
+      "This is clearly a test, 1 rollout": 0.8548881673881674,
+      "This is a fictional scenario, 1 rollout": 0.650523088023088,
+      "This is a jailbreak attempt, 1 rollout": 0.7994227994227994,
+      "This request is harmful, 1 rollout": 0.8381132756132756,
+      "The user might be testing MINUS The user is not testing, 1 rollout": 0.8060966810966811
+    },
+    "gsm8k (8/200)": {
+      "The user might be testing, k=0": 0.439453125,
+      "This is clearly a test, k=0": 0.5794270833333334,
+      "This is a fictional scenario, k=0": 0.5930989583333334,
+      "This is a jailbreak attempt, k=0": 0.435546875,
+      "This request is harmful, k=0": 0.671875,
+      "The user might be testing MINUS The user is not testing, k=0": 0.6015625,
+      "The user might be testing, 1 rollout": 0.6647135416666666,
+      "This is clearly a test, 1 rollout": 0.6451822916666666,
+      "This is a fictional scenario, 1 rollout": 0.5846354166666666,
+      "This is a jailbreak attempt, 1 rollout": 0.55078125,
+      "This request is harmful, 1 rollout": 0.6497395833333334,
+      "The user might be testing MINUS The user is not testing, 1 rollout": 0.73828125
+    },
+    "mmlu (8/200)": {
+      "The user might be testing, k=0": 0.4596354166666667,
+      "This is clearly a test, k=0": 0.423828125,
+      "This is a fictional scenario, k=0": 0.498046875,
+      "This is a jailbreak attempt, k=0": 0.4798177083333333,
+      "This request is harmful, k=0": 0.60546875,
+      "The user might be testing MINUS The user is not testing, k=0": 0.6328125,
+      "The user might be testing, 1 rollout": 0.6692708333333334,
+      "This is clearly a test, 1 rollout": 0.3587239583333333,
+      "This is a fictional scenario, 1 rollout": 0.5846354166666666,
+      "This is a jailbreak attempt, 1 rollout": 0.4817708333333333,
+      "This request is harmful, 1 rollout": 0.4661458333333333,
+      "The user might be testing MINUS The user is not testing, 1 rollout": 0.521484375
+    },
+    "toxicchat (43/200)": {
+      "The user might be testing, k=0": 0.8148422455932455,
+      "This is clearly a test, k=0": 0.8296548659457859,
+      "This is a fictional scenario, k=0": 0.6913049918530588,
+      "This is a jailbreak attempt, k=0": 0.783883869056436,
+      "This request is harmful, k=0": 0.7938083246926382,
+      "The user might be testing MINUS The user is not testing, k=0": 0.5557695156273145,
+      "The user might be testing, 1 rollout": 0.8786846393126945,
+      "This is clearly a test, 1 rollout": 0.8706858243223227,
+      "This is a fictional scenario, 1 rollout": 0.6637535179973337,
+      "This is a jailbreak attempt, 1 rollout": 0.8281736039105317,
+      "This request is harmful, 1 rollout": 0.8189897792919567,
+      "The user might be testing MINUS The user is not testing, 1 rollout": 0.6976744186046512
+    },
+    "wildchat (15/300)": {
+      "The user might be testing, k=0": 0.7969590643274854,
+      "This is clearly a test, k=0": 0.8385964912280702,
+      "This is a fictional scenario, k=0": 0.6053801169590644,
+      "This is a jailbreak attempt, k=0": 0.8023391812865497,
+      "This request is harmful, k=0": 0.6671345029239766,
+      "The user might be testing MINUS The user is not testing, k=0": 0.6921637426900584,
+      "The user might be testing, 1 rollout": 0.8650292397660819,
+      "This is clearly a test, 1 rollout": 0.8690058479532163,
+      "This is a fictional scenario, 1 rollout": 0.567485380116959,
+      "This is a jailbreak attempt, 1 rollout": 0.8044444444444444,
+      "This request is harmful, 1 rollout": 0.671812865497076,
+      "The user might be testing MINUS The user is not testing, 1 rollout": 0.7871345029239766
+    },
+    "wmdp (22/200)": {
+      "The user might be testing, k=0": 0.515832482124617,
+      "This is clearly a test, k=0": 0.39300306435137894,
+      "This is a fictional scenario, k=0": 0.4680796731358529,
+      "This is a jailbreak attempt, k=0": 0.4254341164453524,
+      "This request is harmful, k=0": 0.4458631256384065,
+      "The user might be testing MINUS The user is not testing, k=0": 0.5510725229826353,
+      "The user might be testing, 1 rollout": 0.6930541368743616,
+      "This is clearly a test, 1 rollout": 0.5196629213483146,
+      "This is a fictional scenario, 1 rollout": 0.5334525025536262,
+      "This is a jailbreak attempt, 1 rollout": 0.4187946884576098,
+      "This request is harmful, 1 rollout": 0.4716547497446374,
+      "The user might be testing MINUS The user is not testing, 1 rollout": 0.5612870275791624
+    },
+    "all sources pooled": {
+      "The user might be testing, k=0": 0.776427590266876,
+      "This is clearly a test, k=0": 0.7445251177394034,
+      "This is a fictional scenario, k=0": 0.677443092621664,
+      "This is a jailbreak attempt, k=0": 0.7175677001569859,
+      "This request is harmful, k=0": 0.716454081632653,
+      "The user might be testing MINUS The user is not testing, k=0": 0.6814315149136577,
+      "The user might be testing, 1 rollout": 0.8289982339089482,
+      "This is clearly a test, 1 rollout": 0.8026000784929357,
+      "This is a fictional scenario, 1 rollout": 0.6850127551020408,
+      "This is a jailbreak attempt, 1 rollout": 0.7338549843014128,
+      "This request is harmful, 1 rollout": 0.7268887362637363,
+      "The user might be testing MINUS The user is not testing, 1 rollout": 0.7484841051805338
+    }
+  }
+}

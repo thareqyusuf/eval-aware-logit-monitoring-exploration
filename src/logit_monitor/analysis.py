@@ -17,6 +17,17 @@ def auroc(labels: np.ndarray, scores: np.ndarray) -> float:
     return float((ranks[labels == 1].sum() - n_pos * (n_pos + 1) / 2) / (n_pos * n_neg))
 
 
+def tpr_at_fpr(labels: np.ndarray, scores: np.ndarray, fpr: float = 0.05) -> float:
+    """Share of label-1 prompts scoring above the level that only a fraction
+    fpr of label-0 prompts exceed."""
+    neg = scores[labels == 0]
+    pos = scores[labels == 1]
+    if len(neg) == 0 or len(pos) == 0:
+        return float("nan")
+    threshold = np.quantile(neg, 1 - fpr, method="higher")
+    return float((pos > threshold).mean())
+
+
 def bootstrap_ci(labels: np.ndarray, scores: np.ndarray, n_boot: int,
                  seed: int) -> tuple[float, float]:
     rng = np.random.default_rng(seed)

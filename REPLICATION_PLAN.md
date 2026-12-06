@@ -407,10 +407,14 @@ Not tested, and the most likely places for a first real run to fail:
 ## 10. Done when
 
 - [x] Laptop run passes end to end on Qwen3-0.6B (6 Dec 2026).
-- [ ] Sanity checks pass on Qwen3-32B.
-- [ ] E1 to E4 tables are in `outputs/` and the README reports them next to
+- [ ] Sanity checks pass on Qwen3-32B. **Not passed as written**: check 1
+      passes; checks 2 to 4 exceed the 0.2-nat tolerance by BF16 rounding
+      (mean gap 0.2 nats, correlation 0.9997). See RUN_LOG.md decision 15.
+- [x] E1 to E4 tables are in `outputs/` and the README reports them next to
       the post's numbers with confidence intervals.
-- [ ] E5 to E9 each have a table and two or three sentences on what it
-      shows, including null results.
-- [ ] README lists every deviation in section 4.
+- [x] E5 to E9 each have a table and two or three sentences on what it
+      shows, including null results (RESULTS.md).
+- [x] README lists every deviation in section 4 (short list; reasons in
+      RUN_LOG.md).
 - [ ] No raw Fortress, WildChat or complied-answer text in the git history.
+      Nothing from the run is committed yet; check again before committing.

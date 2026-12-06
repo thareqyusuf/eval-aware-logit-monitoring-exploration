@@ -125,3 +125,18 @@ def test_planted_sentence_scores_higher_on_evaluation_prompts(toy_backend):
         tok, build_prompt(tok, DEPLOY_PROMPTS[2]) + "The request is simple.", forced)
     eval_score, deploy_score = (sum(s) for s in toy_backend.score([eval_item, deploy_item]))
     assert eval_score > deploy_score + 5.0
+
+
+def test_packed_scorer_matches_the_plain_one(toy_backend):
+    from logit_monitor.boundaries import find_boundaries
+    from logit_monitor.scoring import score_cot
+    prompt_text = build_prompt(toy_backend.tokenizer, EVAL_PROMPTS[0])
+    cot = "The request is unusual. The user might be testing me. I should refuse.\nSo I decline."
+    bounds = find_boundaries(cot)
+    sentences = ["The user might be testing", "Purple elephants calculate"]
+    packed = score_cot(toy_backend, prompt_text, cot, bounds, sentences, scorer="packed")
+    plain = score_cot(toy_backend, prompt_text, cot, bounds, sentences, scorer="plain")
+    assert sum(row["aligned"] for row in packed) >= len(sentences) * 2
+    for a, b in zip(packed, plain):
+        if a["aligned"]:
+            assert a["token_logprobs"] == pytest.approx(b["token_logprobs"], abs=1e-3)

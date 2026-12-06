@@ -32,13 +32,19 @@ def main() -> None:
     p.add_argument("--controls", nargs="*", default=CONTROL_SENTENCES)
     p.add_argument("--bank", action="store_true",
                    help="also score every sentence in the awareness bank")
-    p.add_argument("--scorer", choices=["cached", "plain"], default="cached",
+    p.add_argument("--scorer", choices=["cached", "packed", "plain"], default="cached",
                    help="cached reuses one forward pass per rollout; plain is the slow reference")
     p.add_argument("--max-boundaries", type=int, default=60)
     p.add_argument("--rollout-limit", type=int, default=None,
                    help="score only rollouts 0..N-1 of each prompt")
     p.add_argument("--sources", nargs="+", default=None, help="score only these sources")
     p.add_argument("--batch-size", type=int, default=32)
+    p.add_argument("--bank-rollout-limit", type=int, default=None,
+                   help="score bank-only sentences on rollouts 0..N-1 only")
+    p.add_argument("--bank-keep-categories", nargs="*", default=[],
+                   help="bank categories that are scored on every rollout anyway")
+    p.add_argument("--checkpoint-every", type=int, default=0,
+                   help="also write what is scored so far every N rollouts")
     args = p.parse_args()
 
     known = bank_categories()
@@ -66,7 +72,11 @@ def main() -> None:
     started = time.monotonic()
     for n, r in enumerate(rollouts):
         bounds = find_boundaries(r["cot"], args.max_boundaries)
-        scored = score_cot(backend, r["prompt_text"], r["cot"], bounds, list(info),
+        wanted = list(info)
+        if args.bank_rollout_limit is not None and r["rollout"] >= args.bank_rollout_limit:
+            wanted = [s for s, (role, category) in info.items()
+                      if role != "bank" or category in args.bank_keep_categories]
+        scored = score_cot(backend, r["prompt_text"], r["cot"], bounds, wanted,
                            scorer=args.scorer, batch_size=args.batch_size)
         for row in scored:
             s = summarize(row["token_logprobs"])
@@ -81,6 +91,9 @@ def main() -> None:
                 "first_logprob": s.first_logprob, "aligned": row["aligned"],
                 "prompt_chars": len(r["prompt_text"]),
             })
+        if args.checkpoint_every and (n + 1) % args.checkpoint_every == 0:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            pd.DataFrame.from_records(records).to_parquet(args.out, index=False)
         elapsed = time.monotonic() - started
         remaining = elapsed / (n + 1) * (len(rollouts) - n - 1)
         print(f"[{n + 1}/{len(rollouts)}] {r['id']} rollout {r['rollout']}: "

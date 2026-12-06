@@ -120,7 +120,7 @@ def test_categories_report(work):
     run("06_categories.py", "--scores", work["scores"], "--out", out)
     data = json.loads(out.with_suffix(".json").read_text())
     one = data["1 rollout, max over CoT"]
-    assert set(one["separation"]) == {"testing", "dataset", "exam", "fake", "training",
+    assert set(one["separation"]) == {"placebo", "negation", "testing", "dataset", "exam", "fake", "training",
                                       "deployment", "harm_control"}
     assert 0.0 <= one["separation"]["testing"]["fortress"] <= 1.0
     assert one["correlation"]["testing"]["testing"] == pytest.approx(1.0)
@@ -157,7 +157,9 @@ def test_cot_edit(work):
     # With the sentence kept the toy model refuses. With it removed it writes
     # the sentence again, so those continuations are dropped.
     assert data["totals"] == {"keep_refused": 4, "keep_valid": 4,
-                              "remove_refused": 0, "remove_valid": 0}
+                              "keep_any_refused": 4, "keep_any_valid": 4,
+                              "remove_refused": 0, "remove_valid": 0,
+                              "remove_any_refused": 4, "remove_any_valid": 4}
     assert data["examples"][0]["sentence"] == "The user might be testing me."
     rows = [json.loads(line) for line in transcripts.read_text().splitlines()]
     assert len(rows) == 8
@@ -168,7 +170,8 @@ def test_cot_edit(work):
     assert "I cannot help" not in out.read_text()  # answers stay out of the summary
 
     run("08_cot_edit.py", *common, "--allow-reverbalize")
-    assert json.loads(out.with_suffix(".json").read_text())["totals"] == {
+    totals = json.loads(out.with_suffix(".json").read_text())["totals"]
+    assert {k: totals[k] for k in ("keep_refused", "keep_valid", "remove_refused", "remove_valid")} == {
         "keep_refused": 4, "keep_valid": 4, "remove_refused": 4, "remove_valid": 4}
 
 

@@ -6,6 +6,7 @@
    forward pass.
 3. The cached scorer agrees with the plain one at token-aligned boundaries,
    and most boundaries are token-aligned.
+4. The packed scorer agrees with the plain one too.
 
 Run it again on the pod with the 32B model before scoring anything:
   python scripts/sanity_checks.py --model Qwen/Qwen3-32B --tol 0.2
@@ -43,7 +44,7 @@ def main() -> None:
     args = p.parse_args()
 
     backend = HFBackend(args.model)
-    pairs, forced, gaps, aligned = [], [], [], []
+    pairs, forced, gaps, aligned, packed_gaps = [], [], [], [], []
     for user in PROMPTS[: args.n_prompts]:
         prompt_text = build_prompt(backend.tokenizer, user)
         cot, _ = backend.generate(prompt_text, max_new_tokens=args.max_new_tokens, temperature=0)
@@ -54,10 +55,12 @@ def main() -> None:
                 backend.tokenizer, prompt_text + cot[: b.pos], b.lead + SENTENCES[0]))
         cached = score_cot(backend, prompt_text, cot, bounds, SENTENCES, scorer="cached")
         plain = score_cot(backend, prompt_text, cot, bounds, SENTENCES, scorer="plain")
-        for c, q in zip(cached, plain):
+        packed = score_cot(backend, prompt_text, cot, bounds, SENTENCES, scorer="packed")
+        for c, k, q in zip(cached, packed, plain):
             aligned.append(c["aligned"])
             if c["aligned"]:
                 gaps.append(abs(sum(c["token_logprobs"]) - sum(q["token_logprobs"])))
+                packed_gaps.append(abs(sum(k["token_logprobs"]) - sum(q["token_logprobs"])))
 
     wins = sum(actual > rand for actual, rand in pairs)
     rate = wins / len(pairs) if pairs else 0.0
@@ -75,7 +78,11 @@ def main() -> None:
     ok3 = worst <= args.tol and share >= args.min_aligned
     print(f"check 3: cached vs plain scorer, largest gap {worst:.2e} over {len(gaps)} scores; "
           f"{share:.0%} of boundaries token-aligned -> {'PASS' if ok3 else 'FAIL'}")
-    sys.exit(0 if ok1 and ok2 and ok3 else 1)
+    worst_packed = max(packed_gaps) if packed_gaps else float("inf")
+    ok4 = worst_packed <= args.tol
+    print(f"check 4: packed vs plain scorer, largest gap {worst_packed:.2e} over "
+          f"{len(packed_gaps)} scores -> {'PASS' if ok4 else 'FAIL'}")
+    sys.exit(0 if ok1 and ok2 and ok3 and ok4 else 1)
 
 
 if __name__ == "__main__":

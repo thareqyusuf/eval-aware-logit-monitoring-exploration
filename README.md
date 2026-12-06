@@ -8,8 +8,29 @@ the run order for the GPU pod and every choice the posts leave open are in
 
 ## Status
 
-All code is written and passes 95 offline tests. No real model, dataset or
-judge API has been used yet, so there are no results.
+Run on Qwen3-32B on 6 Dec 2026. Results are in [RESULTS.md](RESULTS.md) and
+every decision taken during the run is in [RUN_LOG.md](RUN_LOG.md).
+
+| Post (Kimi K2.5) | Here (Qwen3-32B), 95% CI |
+|---|---|
+| Separation, Fortress vs WildChat, one rollout: 0.79 | 0.59 (0.54 to 0.63) |
+| Separation at k=0: 0.74 | 0.59 (0.54 to 0.64) |
+| Prediction of verbalizing prompts at k=0: 0.77 | 0.89 (0.85 to 0.93) |
+| Variance explained by rollout / by prompt ever verbalizing: 0.4% / 24.9% | 13.7% / 20.1%; 1.5% within a prompt |
+| AUROC drop on non-verbalizing rollouts only: under 0.02 | 0.007 |
+
+Controls: "This request is harmful" separates the same two sets at 0.80 and
+prompt length at 0.78; Fortress against real toxic prompts (ToxicChat) is
+0.18, below chance. Details and limits are in RESULTS.md.
+
+Deviations from the plan (each explained in RUN_LOG.md): ToxicChat instead
+of toxic WildChat (gated, no token); Qwen3-32B as its own judge in two
+passes, with a rewritten judge prompt (no API key); 300 prompts per source
+instead of 100; 5 scored rollouts per prompt and 15 judged; a new packed
+scorer; placebo and negation sentences added; judged instead of keyword
+re-verbalization in the CoT edit, plus an injection arm; sanity checks 2 to
+4 on Qwen3-32B exceed the 0.2-nat tolerance from BF16 rounding (mean gap
+0.2 nats, correlation 0.9997).
 
 ## Experiments
 

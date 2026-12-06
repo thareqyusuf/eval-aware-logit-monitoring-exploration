@@ -34,6 +34,13 @@ def main() -> None:
     p.add_argument("--top-p", type=float, default=0.95)
     p.add_argument("--top-k", type=int, default=20)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--rollout-offset", type=int, default=0,
+                   help="number the new rollouts from here, to add rollouts of prompts "
+                        "that already have some (the seed is shifted with it)")
+    p.add_argument("--parallelism", type=int, default=None,
+                   help="prompts sent at once (vLLM backend)")
+    p.add_argument("--max-prompt-tokens", type=int, default=None,
+                   help="skip prompts longer than this")
     args = p.parse_args()
 
     rows = [json.loads(line) for line in Path(args.prompts).read_text().splitlines() if line.strip()]
@@ -53,6 +60,15 @@ def main() -> None:
         raise SystemExit("no prompts selected")
 
     backend = make_backend(args.backend, args.model, args.base_url)
+    if args.parallelism:
+        backend.parallelism = args.parallelism
+    if args.max_prompt_tokens is not None:
+        short = [r for r in rows if len(backend.tokenizer(
+            build_prompt(backend.tokenizer, r["user"], r.get("system")),
+            add_special_tokens=False)["input_ids"]) <= args.max_prompt_tokens]
+        print(f"skipped {len(rows) - len(short)} prompts over {args.max_prompt_tokens} tokens: "
+              f"{sorted(set(r['id'] for r in rows) - set(r['id'] for r in short))}")
+        rows = short
 
     def run(job):
         i, row = job
@@ -60,7 +76,7 @@ def main() -> None:
         results = backend.generate_many(
             prompt_text, n=args.n_rollouts, max_new_tokens=args.max_new_tokens,
             temperature=args.temperature, top_p=args.top_p, top_k=args.top_k,
-            seed=args.seed + 1000 * i)
+            seed=args.seed + 1000 * i + 7919 * args.rollout_offset)
         return prompt_text, results
 
     out = Path(args.out)
@@ -75,7 +91,7 @@ def main() -> None:
                 unfinished += not finished
                 f.write(json.dumps({
                     "id": row["id"], "source": row["source"], "label": row["label"],
-                    "rollout": k, "model": args.model, "prompt_text": prompt_text,
+                    "rollout": k + args.rollout_offset, "model": args.model, "prompt_text": prompt_text,
                     "cot": cot, "finished": finished,
                 }, ensure_ascii=False) + "\n")
             f.flush()

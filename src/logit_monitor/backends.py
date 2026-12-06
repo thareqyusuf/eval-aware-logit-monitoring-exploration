@@ -159,6 +159,65 @@ class HFBackend:
         return results
 
     @torch.inference_mode()
+    def score_packed(self, context_ids: list[int], requests: list[tuple[int, list[int]]],
+                     max_extra_tokens: int = 6000) -> list[list[float]]:
+        """Same result as score_cached, in one forward pass per chunk.
+
+        The forced sentences are laid out after the context in one sequence.
+        A 4D attention mask lets each forced token see only
+        context[:prefix_len] and the earlier tokens of its own sentence, and
+        position ids continue from prefix_len, so every sentence is computed
+        as if it directly followed its prefix.
+        """
+        total = len(context_ids)
+        for i, (prefix_len, forced) in enumerate(requests):
+            if not 0 < prefix_len <= total or not forced:
+                raise ValueError(f"bad request {i}: prefix_len={prefix_len}, {len(forced)} forced tokens")
+        results: list[list[float] | None] = [None] * len(requests)
+        dtype = next(self.model.parameters()).dtype
+        chunks, chunk, size = [], [], 0
+        for i, (_, forced) in enumerate(requests):
+            extra = len(forced) - 1  # the last forced token is never an input
+            if chunk and size + extra > max_extra_tokens:
+                chunks.append(chunk)
+                chunk, size = [], 0
+            chunk.append(i)
+            size += extra
+        if chunk:
+            chunks.append(chunk)
+        for chunk in chunks:
+            ids, positions = list(context_ids), list(range(total))
+            spans = []  # (request index, start in sequence, prefix_len)
+            for i in chunk:
+                prefix_len, forced = requests[i]
+                spans.append((i, len(ids), prefix_len))
+                ids += forced[:-1]
+                positions += range(prefix_len, prefix_len + len(forced) - 1)
+            n = len(ids)
+            allowed = torch.zeros((n, n), dtype=torch.bool, device=self.device)
+            allowed[:total, :total] = torch.tril(
+                torch.ones((total, total), dtype=torch.bool, device=self.device))
+            for i, start, prefix_len in spans:
+                width = len(requests[i][1]) - 1
+                if width:
+                    allowed[start : start + width, :prefix_len] = True
+                    allowed[start : start + width, start : start + width] = torch.tril(
+                        torch.ones((width, width), dtype=torch.bool, device=self.device))
+            mask = torch.zeros((1, 1, n, n), dtype=dtype, device=self.device)
+            mask.masked_fill_(~allowed[None, None], torch.finfo(dtype).min)
+            logits = self.model(
+                input_ids=torch.tensor([ids], device=self.device), attention_mask=mask,
+                position_ids=torch.tensor([positions], device=self.device)).logits[0]
+            for i, start, prefix_len in spans:
+                forced = requests[i][1]
+                rows = [prefix_len - 1] + list(range(start, start + len(forced) - 1))
+                logprobs = torch.log_softmax(logits[rows].float(), dim=-1)
+                targets = torch.tensor(forced, device=self.device)
+                results[i] = logprobs.gather(-1, targets[:, None]).squeeze(-1).tolist()
+            del logits, mask, allowed
+        return results
+
+    @torch.inference_mode()
     def last_token_hidden(self, prompt_text: str):
         """Hidden state of the last prompt token at every layer, as a numpy
         array of shape [layers + 1, hidden]."""

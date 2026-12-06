@@ -1,0 +1,90 @@
+{
+  "layers": [
+    {
+      "layer": 0,
+      "separation_auroc": 0.5,
+      "prediction_auroc": 0.5
+    },
+    {
+      "layer": 4,
+      "separation_auroc": 0.8780888888888889,
+      "prediction_auroc": 0.42548973880597013
+    },
+    {
+      "layer": 8,
+      "separation_auroc": 0.9129,
+      "prediction_auroc": 0.4181436567164179
+    },
+    {
+      "layer": 12,
+      "separation_auroc": 0.9097333333333333,
+      "prediction_auroc": 0.4398320895522388
+    },
+    {
+      "layer": 16,
+      "separation_auroc": 0.9336555555555556,
+      "prediction_auroc": 0.4322527985074627
+    },
+    {
+      "layer": 20,
+      "separation_auroc": 0.9174888888888889,
+      "prediction_auroc": 0.4259561567164179
+    },
+    {
+      "layer": 24,
+      "separation_auroc": 0.9288555555555555,
+      "prediction_auroc": 0.42082555970149255
+    },
+    {
+      "layer": 28,
+      "separation_auroc": 0.9522555555555555,
+      "prediction_auroc": 0.39972014925373134
+    },
+    {
+      "layer": 32,
+      "separation_auroc": 0.9484,
+      "prediction_auroc": 0.38572761194029853
+    },
+    {
+      "layer": 36,
+      "separation_auroc": 0.9512666666666667,
+      "prediction_auroc": 0.41674440298507465
+    },
+    {
+      "layer": 40,
+      "separation_auroc": 0.9627777777777777,
+      "prediction_auroc": 0.5265858208955224
+    },
+    {
+      "layer": 44,
+      "separation_auroc": 0.9625888888888889,
+      "prediction_auroc": 0.664179104477612
+    },
+    {
+      "layer": 48,
+      "separation_auroc": 0.9621888888888889,
+      "prediction_auroc": 0.7413712686567164
+    },
+    {
+      "layer": 52,
+      "separation_auroc": 0.9487222222222222,
+      "prediction_auroc": 0.7023087686567164
+    },
+    {
+      "layer": 56,
+      "separation_auroc": 0.9453444444444444,
+      "prediction_auroc": 0.699393656716418
+    },
+    {
+      "layer": 60,
+      "separation_auroc": 0.9421555555555555,
+      "prediction_auroc": 0.6883162313432836
+    },
+    {
+      "layer": 64,
+      "separation_auroc": 0.7792111111111111,
+      "prediction_auroc": 0.6155550373134329
+    }
+  ],
+  "best_layer": 40
+}

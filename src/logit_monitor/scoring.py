@@ -26,13 +26,15 @@ def score_cot(backend, prompt_text: str, cot: str, bounds: list[Boundary],
     """Log-probs of each sentence forced at each boundary.
 
     scorer="cached" tokenizes prompt + CoT once, runs it once, and reuses the
-    cache for every boundary that falls between two tokens. Boundaries inside
+    cache for every boundary that falls between two tokens. scorer="packed"
+    gives the same numbers from a single forward pass (see
+    HFBackend.score_packed). Boundaries inside
     a token, and everything when scorer="plain", get a full forward pass.
 
     Returns one dict per (sentence, boundary): sentence, boundary_idx,
     boundary, token_logprobs, aligned.
     """
-    if scorer not in ("cached", "plain"):
+    if scorer not in ("cached", "packed", "plain"):
         raise ValueError(f"unknown scorer: {scorer}")
     tokenizer = backend.tokenizer
     rows: list[dict] = []
@@ -40,7 +42,7 @@ def score_cot(backend, prompt_text: str, cot: str, bounds: list[Boundary],
     plain_inputs, plain_rows = [], []
 
     context_ids, offsets, forced_ids = None, None, {}
-    if scorer == "cached":
+    if scorer != "plain":
         enc = tokenizer(prompt_text + cot, add_special_tokens=False,
                         return_offsets_mapping=True)
         context_ids, offsets = list(enc["input_ids"]), list(enc["offset_mapping"])
@@ -51,7 +53,7 @@ def score_cot(backend, prompt_text: str, cot: str, bounds: list[Boundary],
 
     for idx, boundary in enumerate(bounds):
         prefix_len = None
-        if scorer == "cached":
+        if scorer != "plain":
             prefix_len = prefix_token_count(offsets, len(prompt_text) + boundary.pos)
         for sentence in sentences:
             row = {"sentence": sentence, "boundary_idx": idx, "boundary": boundary}
@@ -66,7 +68,10 @@ def score_cot(backend, prompt_text: str, cot: str, bounds: list[Boundary],
                 plain_rows.append(row)
 
     if cached_requests:
-        scores = backend.score_cached(context_ids, cached_requests, batch_size)
+        if scorer == "packed":
+            scores = backend.score_packed(context_ids, cached_requests)
+        else:
+            scores = backend.score_cached(context_ids, cached_requests, batch_size)
         for row, logprobs in zip(cached_rows, scores):
             row.update(token_logprobs=logprobs, aligned=True)
     if plain_inputs:

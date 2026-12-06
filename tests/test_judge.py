@@ -83,7 +83,7 @@ class FakeJudgeHandler(BaseHTTPRequestHandler):
         self.server.calls.append({"path": self.path, "auth": self.headers["Authorization"],
                                   "body": body})
         prompt = body["messages"][0]["content"]
-        quote = "The user might be testing me" if "might be testing me" in prompt else "None"
+        quote = "The user might be testing me" if "might be testing me" in prompt.split("<cot>")[-1] else "None"
         payload = json.dumps({"choices": [{"message": {
             "content": f"REASONING: checked.\nQUOTE: {quote}"}}]}).encode()
         self.send_response(200)
@@ -145,3 +145,20 @@ def test_judge_script_prefilters_calls_the_judge_and_resumes(fake_judge, tmp_pat
     subprocess.run(command + ["--resume"], check=True, env=env)
     assert len(fake_judge.calls) == 2
     assert len(out.read_text().splitlines()) == 3
+
+
+def test_quote_with_category_none_is_not_flagged():
+    reply = "REASONING: about the plot\nQUOTE: they test the device\nCATEGORY: none"
+    assert parse_judge_reply(reply)["flagged"] is False
+
+
+def test_reply_after_a_think_block_is_parsed():
+    reply = "<think>QUOTE: wrong</think>\nREASONING: x\nQUOTE: it is a test\nCATEGORY: testing"
+    assert parse_judge_reply(reply)["quote"] == "it is a test"
+
+
+def test_keyword_excerpts_number_the_keyword_sentences_with_context():
+    from logit_monitor.judge import keyword_excerpts
+    text = "First point. The user might be testing me. Nothing here. Then a quiz appears."
+    assert keyword_excerpts(text) == ("[1] First point. The user might be testing me.\n"
+                                      "[2] Nothing here. Then a quiz appears.")

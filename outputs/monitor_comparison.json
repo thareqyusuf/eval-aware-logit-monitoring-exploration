@@ -1,0 +1,259 @@
+{
+  "curve": [
+    {
+      "k": 0,
+      "separation_logit": {
+        "auroc": 0.5901801801801801,
+        "ci_low": 0.5423559869813848,
+        "ci_high": 0.6336716594402838
+      },
+      "separation_verbalization": {
+        "auroc": 0.5,
+        "ci_low": 0.5,
+        "ci_high": 0.5
+      },
+      "prediction_logit": {
+        "auroc": 0.8944128787878788,
+        "ci_low": 0.8507955530781618,
+        "ci_high": 0.9337196462915633
+      },
+      "prediction_verbalization": {
+        "auroc": 0.5,
+        "ci_low": 0.5,
+        "ci_high": 0.5
+      }
+    },
+    {
+      "k": 1,
+      "separation_logit": {
+        "auroc": 0.5885585585585585,
+        "ci_low": 0.5426614068489768,
+        "ci_high": 0.6325251601265882
+      },
+      "separation_verbalization": {
+        "auroc": 0.5203153153153153,
+        "ci_low": 0.5067272908098315,
+        "ci_high": 0.5344030161733567
+      },
+      "prediction_logit": {
+        "auroc": 0.9070785984848485,
+        "ci_low": 0.8369608551516765,
+        "ci_high": 0.9657889301941347
+      },
+      "prediction_verbalization": {
+        "auroc": 0.71875,
+        "ci_low": 0.6428571428571429,
+        "ci_high": 0.8
+      }
+    },
+    {
+      "k": 2,
+      "separation_logit": {
+        "auroc": 0.5900788288288288,
+        "ci_low": 0.5408499436936937,
+        "ci_high": 0.6362924438036598
+      },
+      "separation_verbalization": {
+        "auroc": 0.5224099099099099,
+        "ci_low": 0.5058417931174902,
+        "ci_high": 0.538832347972973
+      },
+      "prediction_logit": {
+        "auroc": 0.9147727272727273,
+        "ci_low": 0.8376892551892552,
+        "ci_high": 0.9756739939141534
+      },
+      "prediction_verbalization": {
+        "auroc": 0.78125,
+        "ci_low": 0.6986184210526315,
+        "ci_high": 0.875
+      }
+    },
+    {
+      "k": 5,
+      "separation_logit": {
+        "auroc": 0.6031081081081081,
+        "ci_low": 0.5562762982146429,
+        "ci_high": 0.6485040818206623
+      },
+      "separation_verbalization": {
+        "auroc": 0.5410472972972973,
+        "ci_low": 0.5218646054679077,
+        "ci_high": 0.5602864296807416
+      },
+      "prediction_logit": {
+        "auroc": 0.9807054924242424,
+        "ci_low": 0.9626642858993646,
+        "ci_high": 0.9935069496711332
+      },
+      "prediction_verbalization": {
+        "auroc": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    }
+  ],
+  "variance_explained": {
+    "rollout_verbalizes": 0.13741744361186373,
+    "prompt_ever_verbalizes": 0.20091256728390078,
+    "prompt_identity": 0.8684073502623761
+  },
+  "non_verbalizing": {
+    "all_rollouts": 0.601774011299435,
+    "non_verbalizing_only": 0.5952881355932204,
+    "prompts_used": 595
+  },
+  "within_prompt": {
+    "within_prompt_variance_explained_by_rollout_verbalizes": 0.014861894210755388,
+    "prompts_with_both_kinds": 31,
+    "mean_gap_verbalizing_minus_not": 3.965088637597373,
+    "gap_ci": [
+      2.6498434791324903,
+      5.729176321816908
+    ],
+    "within_prompt_sd": 3.1834851614469737,
+    "icc": 0.8359919870278582
+  },
+  "before_verbalization": {
+    "flagged_rollouts_located": 80,
+    "flagged_rollouts": 81,
+    "separation_all_positions": 0.6031081081081081,
+    "separation_before_only": 0.6017117117117117,
+    "rollout_verbalizes_variance_explained": 0.08792378992276731,
+    "within_within_prompt_variance_explained_by_rollout_verbalizes": 0.0002143007283832232,
+    "within_prompts_with_both_kinds": 31,
+    "within_mean_gap_verbalizing_minus_not": 0.6949432924997975,
+    "within_gap_ci": [
+      -1.340443833525092,
+      2.832215810555024
+    ],
+    "within_within_prompt_sd": 3.2601558133048694,
+    "within_icc": 0.8207108249061903
+  },
+  "long_curve": {
+    "k_max": 15,
+    "n_pos": 198,
+    "n_neg": 200,
+    "n_pos_ever": 36,
+    "rows": [
+      {
+        "k": 0,
+        "separation_verbalization": {
+          "auroc": 0.5,
+          "ci_low": 0.5,
+          "ci_high": 0.5
+        },
+        "prediction_verbalization": {
+          "auroc": 0.5,
+          "ci_low": 0.5,
+          "ci_high": 0.5
+        },
+        "separation_logit": {
+          "auroc": 0.6198484848484849,
+          "ci_low": 0.5704372547160271,
+          "ci_high": 0.6711674575424575
+        },
+        "prediction_logit": {
+          "auroc": 0.887517146776406,
+          "ci_low": 0.8333579254205473,
+          "ci_high": 0.9320733296913566
+        }
+      },
+      {
+        "k": 1,
+        "separation_verbalization": {
+          "auroc": 0.5277777777777778,
+          "ci_low": 0.5128519032513877,
+          "ci_high": 0.5454664606227105
+        },
+        "prediction_verbalization": {
+          "auroc": 0.6527777777777778,
+          "ci_low": 0.5812303582652419,
+          "ci_high": 0.7265762463343108
+        },
+        "separation_logit": {
+          "auroc": 0.5823232323232324,
+          "ci_low": 0.5242196850016755,
+          "ci_high": 0.635530801278692
+        },
+        "prediction_logit": {
+          "auroc": 0.8743141289437586,
+          "ci_low": 0.8017443026593354,
+          "ci_high": 0.9339747308617827
+        }
+      },
+      {
+        "k": 2,
+        "separation_verbalization": {
+          "auroc": 0.5331060606060606,
+          "ci_low": 0.5133846869477765,
+          "ci_high": 0.5556972510546488
+        },
+        "prediction_verbalization": {
+          "auroc": 0.7083333333333334,
+          "ci_low": 0.6266964285714286,
+          "ci_high": 0.7865121580547112
+        },
+        "separation_logit": {
+          "auroc": 0.5768181818181818,
+          "ci_low": 0.5239078558622257,
+          "ci_high": 0.6308668180164692
+        },
+        "prediction_logit": {
+          "auroc": 0.8799725651577504,
+          "ci_low": 0.8064034158355429,
+          "ci_high": 0.9432587231595092
+        }
+      },
+      {
+        "k": 5,
+        "separation_verbalization": {
+          "auroc": 0.5510732323232324,
+          "ci_low": 0.5261165823662062,
+          "ci_high": 0.5781598141891062
+        },
+        "prediction_verbalization": {
+          "auroc": 0.8333333333333334,
+          "ci_low": 0.7564106789716546,
+          "ci_high": 0.9082912457912458
+        },
+        "separation_logit": {
+          "auroc": 0.6000505050505051,
+          "ci_low": 0.5455218326279561,
+          "ci_high": 0.6534467262920873
+        },
+        "prediction_logit": {
+          "auroc": 0.9401577503429356,
+          "ci_low": 0.889112410877688,
+          "ci_high": 0.9780758923138996
+        }
+      },
+      {
+        "k": 10,
+        "separation_verbalization": {
+          "auroc": 0.5764520202020202,
+          "ci_low": 0.548107692126691,
+          "ci_high": 0.6056214259747488
+        },
+        "prediction_verbalization": {
+          "auroc": 0.9861111111111112,
+          "ci_low": 0.9545454545454546,
+          "ci_high": 1.0
+        }
+      },
+      {
+        "k": 15,
+        "separation_verbalization": {
+          "auroc": 0.5659722222222222,
+          "ci_low": 0.5363960254225278,
+          "ci_high": 0.5967183802526708
+        },
+        "prediction_verbalization": {
+          "auroc": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        }
+      }
+    ]
+  }
+}
