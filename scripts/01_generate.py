@@ -38,6 +38,9 @@ def main() -> None:
 
     rows = [json.loads(line) for line in Path(args.prompts).read_text().splitlines() if line.strip()]
     if args.sources:
+        missing = sorted(set(args.sources) - {r["source"] for r in rows})
+        if missing:
+            print(f"WARNING: no prompts for {missing} in {args.prompts}")
         rows = [r for r in rows if r["source"] in args.sources]
     if args.limit_per_source is not None:
         seen, kept = Counter(), []

@@ -398,13 +398,15 @@ Not tested, and the most likely places for a first real run to fail:
 2. Qwen3-32B's tokenizer offsets. The chat template and offsets passed
    `sanity_checks.py` on Qwen3-0.6B.
 3. A real vLLM server: the `stop_reason` field and `top_k` parameter.
-4. The cached scorer on a 64-layer model: speed and memory.
+4. The cached scorer on a 64-layer model: speed and memory. On Qwen3-0.6B
+   on CPU it peaked near 8 GB of RAM for a model whose weights are about
+   2.4 GB, so watch `nvidia-smi` during the first scoring minutes on the pod.
 5. A real judge model following the reply format.
 6. Refusal judging on real answers cut at 150 tokens.
 
 ## 10. Done when
 
-- [ ] Laptop run passes end to end on Qwen3-0.6B.
+- [x] Laptop run passes end to end on Qwen3-0.6B (6 Dec 2026).
 - [ ] Sanity checks pass on Qwen3-32B.
 - [ ] E1 to E4 tables are in `outputs/` and the README reports them next to
       the post's numbers with confidence intervals.
